@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IUStrangers Bondhu — Connect Anonymously. Make New Friends.</title>
+<meta name="description" content="IUStrangers Bondhu: anonymous random text chat for Islamic University, Kushtia students and everyone else. No sign-up. Connect Anonymously. Make New Friends.">
+<meta name="theme-color" content="#2864C5">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='4' y='5' width='28' height='23' rx='8' fill='%232864C5'/%3E%3Cpath d='M9 27l-2 10 11-10z' fill='%232864C5'/%3E%3Crect x='17' y='18' width='27' height='20' rx='8' fill='%23278565' stroke='white' stroke-width='2.5'/%3E%3Cpath d='M37 37l4 8-10-8z' fill='%23278565'/%3E%3Ccircle cx='11' cy='15' r='2' fill='white'/%3E%3Ccircle cx='18' cy='15' r='2' fill='white'/%3E%3Ccircle cx='25' cy='15' r='2' fill='white'/%3E%3C/svg%3E">
+<style>
+:root{
+  --blue:#2864C5; --teal:#278565; --soft-blue:#EAF2FF; --soft-mint:#EAF5F0; --bg:#F7F9FC; --white:#FFFFFF; --navy:#183B69; --slate:#64748B;
+  --line:rgba(24,59,105,.12); --shadow:0 1px 2px rgba(24,59,105,.06),0 8px 24px rgba(24,59,105,.07);
+  --r:18px; --ease:cubic-bezier(.2,.7,.2,1);
+  --font:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Bengali",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--font);background:var(--bg);color:var(--navy);line-height:1.55;min-height:100dvh;display:flex;flex-direction:column;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid rgba(40,100,197,.45);outline-offset:2px;border-radius:10px}
+.wrap{width:100%;max-width:960px;margin:0 auto;padding:0 18px}
+
+/* header / footer */
+.top{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+.brand{display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;text-align:left}
+.brand svg{width:38px;height:38px}
+.brand b{font-size:1.08rem;letter-spacing:-.01em;display:block;line-height:1.15}
+.brand b span{color:var(--blue)}
+.nav{display:flex;gap:4px}
+.nav button{background:none;border:0;padding:8px 12px;border-radius:999px;color:var(--slate);font-weight:600;font-size:.92rem;transition:.2s}
+.nav button:hover{background:var(--soft-blue);color:var(--blue)}
+footer{margin-top:auto;padding:28px 0 22px;color:var(--slate);font-size:.86rem}
+footer .row{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:18px}
+footer button{background:none;border:0;color:var(--slate);text-decoration:underline;padding:2px}
+
+/* generic */
+.view{animation:rise .35s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(1.9rem,6.5vw,3rem);line-height:1.12;letter-spacing:-.025em}
+h2{font-size:1.25rem;letter-spacing:-.01em}
+h3{font-size:1.02rem}
+.lead{color:var(--slate);font-size:1.06rem;max-width:560px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:14px 22px;font-weight:700;transition:transform .15s var(--ease),box-shadow .2s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--blue);color:#fff;box-shadow:0 6px 18px rgba(40,100,197,.28)}
+.btn.primary:hover{background:#2358ad}
+.btn.ghost{background:var(--white);border:1.5px solid var(--line);color:var(--navy)}
+.btn.ghost:hover{border-color:var(--blue);color:var(--blue)}
+.btn.teal{background:var(--teal);color:#fff}
+.btn.block{width:100%}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:22px}
+
+/* home */
+.hero{padding:18px 0 8px}
+.hero .pill{display:inline-flex;gap:8px;align-items:center;background:var(--soft-mint);color:var(--teal);font-weight:700;font-size:.85rem;padding:6px 12px;border-radius:999px;margin-bottom:14px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--teal);display:inline-block}
+.hero h1 span{color:var(--blue)}
+.hero p{margin-top:12px}
+.options{display:grid;gap:16px;margin:26px 0 8px}
+@media(min-width:700px){.options{grid-template-columns:1fr 1fr}}
+.opt{display:flex;flex-direction:column;gap:12px;text-align:left;transition:transform .2s var(--ease),box-shadow .2s}
+.opt:hover{transform:translateY(-2px)}
+.opt .badge{width:46px;height:46px;border-radius:14px;display:grid;place-items:center}
+.opt .badge .ic{width:24px;height:24px}
+.opt.a .badge{background:var(--soft-blue);color:var(--blue)}
+.opt.b .badge{background:var(--soft-mint);color:var(--teal)}
+.opt p{color:var(--slate);font-size:.96rem;flex:1}
+.stats{margin-top:34px}
+.stats h2{display:flex;align-items:center;gap:10px}
+.grid6{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
+@media(min-width:700px){.grid6{grid-template-columns:repeat(3,1fr)}}
+.stat{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:16px}
+.stat .n{font-size:1.9rem;font-weight:800;letter-spacing:-.02em;color:var(--blue);font-variant-numeric:tabular-nums}
+.stat.g .n{color:var(--teal)}
+.stat .l{font-weight:700;font-size:.92rem}
+.stat .d{color:var(--slate);font-size:.78rem;line-height:1.35;margin-top:2px}
+.how{display:grid;gap:12px;margin-top:30px}
+@media(min-width:700px){.how{grid-template-columns:repeat(3,1fr)}}
+.how div{background:var(--soft-blue);border-radius:16px;padding:16px;font-size:.93rem}
+.how b{display:block;margin-bottom:2px}
+
+/* IU selection */
+.back{background:none;border:0;display:inline-flex;gap:6px;align-items:center;color:var(--slate);font-weight:600;padding:8px 0;margin-top:6px}
+.sec{margin-top:18px}
+.sec header{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.sec header small{color:var(--slate)}
+.link{background:none;border:0;color:var(--blue);font-weight:700;padding:4px 2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;display:inline-flex}
+.chip input{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0;width:100%;height:100%}
+.chip span.in{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);font-weight:600;font-size:.92rem;transition:.18s;min-height:42px}
+.chip input:checked+span.in{background:var(--soft-blue);border-color:var(--blue);color:var(--blue)}
+.chip input:focus-visible+span.in{outline:3px solid rgba(40,100,197,.45);outline-offset:2px}
+.chip .ord{display:none;min-width:22px;height:22px;border-radius:11px;background:var(--blue);color:#fff;font-size:.75rem;place-items:center;padding:0 6px}
+.chip input:checked+span.in .ord{display:inline-grid}
+.halls .chip{width:100%}
+.halls .chip span.in{width:100%;border-radius:14px}
+@media(min-width:700px){.halls{display:grid;grid-template-columns:1fr 1fr;gap:8px}.halls .chip{width:auto}}
+.summary{font-size:.88rem;color:var(--slate);margin-top:10px;min-height:1.3em}
+.two{display:grid;gap:12px}
+@media(min-width:600px){.two{grid-template-columns:1fr 1fr}}
+label.f{display:block;font-weight:600;font-size:.9rem}
+select{width:100%;margin-top:6px;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--white)}
+.sticky{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 35%);padding:22px 0 14px;margin-top:10px}
+.note{background:var(--soft-mint);border-radius:14px;padding:12px 14px;font-size:.88rem;color:var(--navy)}
+
+/* search */
+.center{min-height:70dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:24px 0}
+.radar{position:relative;width:120px;height:120px;display:grid;place-items:center}
+.radar i{position:absolute;inset:0;border-radius:50%;border:2px solid var(--blue);opacity:0;animation:ping 2.4s var(--ease) infinite}
+.radar i:nth-child(2){animation-delay:.8s}.radar i:nth-child(3){animation-delay:1.6s}
+.radar svg{width:64px;height:64px;position:relative}
+@keyframes ping{0%{transform:scale(.45);opacity:.7}100%{transform:scale(1.1);opacity:0}}
+
+/* chat */
+body.chatmode{height:100dvh;overflow:hidden}
+#chat{display:flex;flex-direction:column;flex:1;min-height:0;max-width:760px;width:100%;margin:0 auto;background:var(--white);border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.ctop{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--white)}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--soft-blue);color:var(--blue);display:grid;place-items:center;flex:none;position:relative}
+.avatar::after{content:"";position:absolute;right:0;bottom:0;width:12px;height:12px;border-radius:50%;background:var(--teal);border:2px solid #fff}
+.avatar.off::after{background:var(--slate)}
+.who{flex:1;min-width:0}
+.who b{display:block;line-height:1.2}
+.who small{color:var(--slate);font-size:.8rem}
+.who small.on{color:var(--teal);font-weight:600}
+.tools{display:flex;gap:2px}
+.tool{display:flex;flex-direction:column;align-items:center;gap:1px;background:none;border:0;border-radius:12px;padding:6px 8px;color:var(--slate);font-size:.66rem;font-weight:600;min-width:46px;transition:.18s}
+.tool:hover{background:var(--soft-blue);color:var(--blue)}
+.tool:disabled{opacity:.35;pointer-events:none}
+#msgs{flex:1;min-height:0;overflow-y:auto;padding:16px 14px;background:var(--bg);display:flex;flex-direction:column;gap:6px;overscroll-behavior:contain}
+.sys{align-self:center;background:var(--soft-mint);color:var(--teal);font-size:.8rem;font-weight:600;padding:6px 12px;border-radius:999px;text-align:center;margin:6px 0;max-width:90%}
+.sys.warn{background:var(--soft-blue);color:var(--navy)}
+.msg{display:flex;flex-direction:column;max-width:82%;animation:pop .22s var(--ease) both}
+@keyframes pop{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}
+.msg.me{align-self:flex-end;align-items:flex-end}
+.msg.them{align-self:flex-start}
+.bubble{padding:10px 14px;border-radius:18px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;font-size:.98rem}
+.me .bubble{background:var(--blue);color:#fff;border-bottom-right-radius:5px}
+.them .bubble{background:var(--white);border:1px solid var(--line);border-bottom-left-radius:5px}
+.meta{font-size:.7rem;color:var(--slate);margin:2px 6px 6px;display:flex;gap:8px}
+.meta .st.ok{color:var(--teal)}
+.typing{align-self:flex-start;background:var(--white);border:1px solid var(--line);padding:10px 14px;border-radius:18px;border-bottom-left-radius:5px;display:flex;gap:4px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--slate);animation:bl 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bl{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.ended{display:flex;gap:10px;padding:12px;border-top:1px solid var(--line);background:var(--white);flex-wrap:wrap}
+.ended .btn{flex:1;min-width:140px;padding:12px 16px}
+#composer{display:flex;gap:8px;align-items:flex-end;padding:10px 12px;border-top:1px solid var(--line);background:var(--white)}
+#composer textarea{flex:1;resize:none;border:1.5px solid var(--line);border-radius:22px;padding:11px 16px;max-height:130px;font-size:16px;line-height:1.4;background:var(--bg);outline:none;transition:.2s}
+#composer textarea:focus{border-color:var(--blue);background:#fff}
+#composer .send{width:46px;height:46px;padding:0;flex:none}
+.cnt{font-size:.7rem;color:var(--slate);text-align:right;padding:0 16px 6px;background:var(--white)}
+
+/* dialogs, toast, banner */
+dialog{border:0;border-radius:22px;padding:22px;max-width:min(440px,92vw);width:100%;box-shadow:0 20px 60px rgba(24,59,105,.3);color:var(--navy)}
+dialog::backdrop{background:rgba(24,59,105,.45);backdrop-filter:blur(2px)}
+dialog h2{margin-bottom:6px}
+dialog p{color:var(--slate);font-size:.93rem;margin-bottom:12px}
+.radios{display:grid;gap:8px;margin:12px 0}
+.radios label{display:flex;gap:10px;align-items:center;padding:11px 14px;border:1.5px solid var(--line);border-radius:14px;font-weight:600;cursor:pointer}
+.radios label:has(input:checked){border-color:var(--blue);background:var(--soft-blue)}
+.radios input{accent-color:var(--blue)}
+dialog textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px;font-size:16px;resize:vertical;min-height:70px}
+.actions{display:flex;gap:10px;margin-top:14px}
+.actions .btn{flex:1;padding:12px}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,30px);background:var(--navy);color:#fff;padding:12px 18px;border-radius:999px;font-weight:600;font-size:.9rem;opacity:0;pointer-events:none;transition:.28s var(--ease);z-index:50;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#net{background:var(--navy);color:#fff;text-align:center;font-size:.85rem;padding:6px;font-weight:600}
+.prose{max-width:720px}
+.prose h2{margin:22px 0 6px}
+.prose p,.prose li{color:#34476b;font-size:.97rem}
+.prose ul{padding-left:20px;display:grid;gap:4px}
+.prose table{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:6px}
+.prose td,.prose th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<!-- icon + logo sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 48 48">
+    <rect x="4" y="5" width="28" height="23" rx="8" fill="#2864C5"/><path d="M9 27l-2 10 11-10z" fill="#2864C5"/>
+    <rect x="17" y="18" width="27" height="20" rx="8" fill="#278565" stroke="#fff" stroke-width="2.5"/><path d="M37 37l4 8-10-8z" fill="#278565"/>
+    <circle cx="11" cy="15" r="2" fill="#fff"/><circle cx="18" cy="15" r="2" fill="#fff"/><circle cx="25" cy="15" r="2" fill="#fff"/>
+  </symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></symbol>
+  <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></symbol>
+  <symbol id="i-exit" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></symbol>
+</svg>
+
+<div id="net" role="status" hidden>Connection lost — reconnecting…</div>
+
+<header class="wrap top" id="siteHeader">
+  <button class="brand" data-go="home" aria-label="IUStrangers Bondhu home">
+    <svg><use href="#logo"/></svg>
+    <span><b>IUStrangers <span>Bondhu</span></b></span>
+  </button>
+  <nav class="nav" aria-label="Main"><button data-go="safety">Safety</button><button data-go="privacy">Privacy</button></nav>
+</header>
+
+<main class="wrap" id="main">
+  <!-- HOME -->
+  <section class="view" id="v-home">
+    <div class="hero">
+      <span class="pill"><i class="dot"></i> No sign-up. No profile.</span>
+      <h1>Connect Anonymously.<br><span>Make New Friends.</span></h1>
+      <p class="lead">Chat with a Stranger from Islamic University, Kushtia, other universities, or anywhere in the world. Pick an option and start talking.</p>
+    </div>
+    <div class="options">
+      <div class="card opt a">
+        <div class="badge"><svg class="ic"><use href="#i-shuffle"/></svg></div>
+        <h2>Random Chat</h2>
+        <p>One tap. No preferences. You will be matched with any available Stranger.</p>
+        <button class="btn primary block" id="btnRandom">Start Random Chat</button>
+      </div>
+      <div class="card opt b">
+        <div class="badge"><svg class="ic"><use href="#i-users"/></svg></div>
+        <h2>Connect with IU Strangers Bondhu</h2>
+        <p>Optionally choose Departments and Halls you would like to meet. Choose nothing to be matched randomly.</p>
+        <button class="btn teal block" id="btnIU">Choose Department / Hall</button>
+      </div>
+    </div>
+
+    <section class="stats" aria-labelledby="statsH">
+      <h2 id="statsH"><i class="dot"></i> Live community</h2>
+      <div class="grid6">
+        <div class="stat"><div class="n" data-k="totalActiveUsers">—</div><div class="l">Total Active Users</div><div class="d">Unique anonymous visitors in the last 24 hours</div></div>
+        <div class="stat g"><div class="n" data-k="activeNow">—</div><div class="l">Active Now</div><div class="d">Anonymous visitors connected right now</div></div>
+        <div class="stat g"><div class="n" data-k="currentlyChatting">—</div><div class="l">Currently Chatting</div><div class="d">People inside an active chat</div></div>
+        <div class="stat"><div class="n" data-k="findingStranger">—</div><div class="l">Finding Stranger</div><div class="d">People waiting for a match</div></div>
+        <div class="stat"><div class="n" data-k="connectionsToday">—</div><div class="l">Total Connections Today</div><div class="d">Unique visitors who got connected today (Bangladesh time)</div></div>
+        <div class="stat"><div class="n" data-k="chatsToday">—</div><div class="l">Total Chats Today</div><div class="d">Chats started today (Bangladesh time)</div></div>
+      </div>
+    </section>
+
+    <div class="how" aria-label="How it works">
+      <div><b>1. Choose</b>Random Chat, or pick IU Departments and Halls.</div>
+      <div><b>2. Find a Stranger</b>We keep searching until someone is available.</div>
+      <div><b>3. Chat</b>Say hi. Use Next Stranger any time, or Report and Block if needed.</div>
+    </div>
+  </section>
+
+  <!-- IU SELECTION -->
+  <section class="view" id="v-iu" hidden>
+    <button class="back" data-go="home"><svg class="ic"><use href="#i-back"/></svg> Back</button>
+    <h1 style="font-size:1.8rem">Connect with IU Strangers Bondhu</h1>
+    <p class="lead" style="margin-top:6px">Everything here is optional. The order you tap is your priority — the first one you choose is tried first.</p>
+
+    <div class="sec card">
+      <header><h2>Departments</h2><span><small id="deptCount">None selected</small> <button class="link" id="deptClear" type="button">Clear</button></span></header>
+      <div class="chips" id="deptGrid" role="group" aria-label="Departments"></div>
+      <p class="summary" id="deptSum"></p>
+    </div>
+
+    <div class="sec card">
+      <header><h2>Halls</h2><span><small id="hallCount">None selected</small> <button class="link" id="hallClear" type="button">Clear</button></span></header>
+      <div class="chips halls" id="hallGrid" role="group" aria-label="Halls"></div>
+      <p class="summary" id="hallSum"></p>
+    </div>
+
+    <div class="sec card">
+      <h2>About me <small style="color:var(--slate);font-weight:500">(optional)</small></h2>
+      <p style="color:var(--slate);font-size:.9rem;margin:4px 0 12px">Self-declared and never verified. It only helps other people who are looking for your Department or Hall to find you. It is never shown in chat.</p>
+      <div class="two">
+        <label class="f">My Department<select id="myDept"><option value="">Prefer not to say</option></select></label>
+        <label class="f">My Hall<select id="myHall"><option value="">Prefer not to say</option></select></label>
+      </div>
+    </div>
+
+    <p class="note sec">Matching order: Department → Hall → Anyone. If nobody matching your choices is waiting right now, you are matched with any available Stranger instead of waiting forever.</p>
+    <div class="sticky"><button class="btn primary block" id="btnIUStart">Find Stranger</button></div>
+  </section>
+
+  <!-- SEARCH -->
+  <section class="view" id="v-search" hidden>
+    <div class="center">
+      <div class="radar"><i></i><i></i><i></i><svg><use href="#logo"/></svg></div>
+      <h1 style="font-size:1.7rem">Finding a Stranger…</h1>
+      <p class="lead" id="searchText" role="status" aria-live="polite">Looking for someone available. We will connect you the moment a match appears.</p>
+      <button class="btn ghost" id="btnCancel">Cancel</button>
+    </div>
+  </section>
+
+  <!-- SAFETY -->
+  <section class="view prose" id="v-safety" hidden>
+    <button class="back" data-go="home"><svg class="ic"><use href="#i-back"/></svg> Back</button>
+    <h1 style="font-size:1.9rem">Safety &amp; Guidelines</h1>
+    <p class="lead">Be kind. Strangers are real people.</p>
+    <h2>Community rules</h2>
+    <ul>
+      <li>Treat others with respect. No harassment, hate, threats, or bullying.</li>
+      <li>No spam, scams, advertising, or repeated messages.</li>
+      <li>No sexual, violent, or otherwise inappropriate content.</li>
+      <li>Never share passwords, bank details, OTP codes, or other private information.</li>
+      <li>Do not pressure anyone to reveal who they are.</li>
+      <li>IUStrangers Bondhu is meant for university students and adults. Children should not use it.</li>
+    </ul>
+    <h2>Staying safe</h2>
+    <ul>
+      <li>Anyone can claim to be from any Department or Hall. Nothing here is verified.</li>
+      <li>The other person can copy or screenshot what you write. Share carefully.</li>
+      <li>Leave any time with <b>Next Stranger</b> or <b>Disconnect</b>.</li>
+      <li>If you are in danger, contact local emergency services (in Bangladesh: 999).</li>
+    </ul>
+    <h2>Report and Block</h2>
+    <ul>
+      <li><b>Report</b>: choose Harassment, Spam, Inappropriate Content, Abusive Behaviour, or Other. Reports contain the category, an optional short note, and anonymous technical IDs — not the chat text.</li>
+      <li><b>Block</b>: ends the chat and prevents you being matched with that person again. Because there are no accounts, blocking works on the anonymous token stored in your browser. If someone clears their browser data or uses another device they appear as a new Stranger, so blocking cannot be perfect.</li>
+    </ul>
+    <p id="contactSafety" style="margin-top:14px" hidden></p>
+  </section>
+
+  <!-- PRIVACY -->
+  <section class="view prose" id="v-privacy" hidden>
+    <button class="back" data-go="home"><svg class="ic"><use href="#i-back"/></svg> Back</button>
+    <h1 style="font-size:1.9rem">Privacy Policy</h1>
+    <p class="lead">No account, no name, no email, no phone number. We do not claim perfect anonymity — here is exactly what happens technically.</p>
+    <h2>What we do not collect</h2>
+    <ul><li>Sign-ups, logins, names, usernames, emails, phone numbers, passwords, or social accounts.</li><li>Your chat messages. They are passed to your partner in real time and are not saved in our database.</li></ul>
+    <h2>Technical data that is necessary</h2>
+    <ul>
+      <li><b>Anonymous token.</b> A random code created in your browser and kept in its local storage so that blocks and counts work. On the server it is converted with a secret key into a one-way hash. Your partner never sees it.</li>
+      <li><b>Network metadata.</b> To deliver the connection, your hosting provider and our server necessarily see your IP address and device details. We use the IP only in memory to limit abuse (for example too many connections) and we do not store it in our database or show it to other users.</li>
+      <li><b>Operational records.</b> Hashed tokens for visitor counts and blocks, chat start/end times (no text), and reports.</li>
+      <li><b>Preferences.</b> The Departments and Halls you choose are used for matching while you search and are not saved.</li>
+    </ul>
+    <h2>Retention</h2>
+    <table>
+      <tr><th>Data</th><th>Kept for</th></tr>
+      <tr><td>Chat messages</td><td>Not stored</td></tr>
+      <tr><td>Visitor hashes</td><td>7 days</td></tr>
+      <tr><td>Chat session records (no text)</td><td>7 days</td></tr>
+      <tr><td>Reports</td><td>30 days</td></tr>
+      <tr><td>Blocks</td><td>90 days</td></tr>
+    </table>
+    <h2>Limits you should know</h2>
+    <ul>
+      <li>Hosting providers and network operators may keep their own logs.</li>
+      <li>Your chat partner can save what you write. Do not share personal details.</li>
+      <li>Authorities may request data from providers under applicable law.</li>
+    </ul>
+    <p id="contactPrivacy" style="margin-top:14px" hidden></p>
+  </section>
+
+  <!-- CHAT -->
+</main>
+
+<section id="chat" hidden aria-label="Chat room">
+  <div class="ctop">
+    <div class="avatar" id="avatar"><svg class="ic"><use href="#i-user"/></svg></div>
+    <div class="who"><b>Stranger</b><small id="status" class="on" role="status" aria-live="polite">Connected</small></div>
+    <div class="tools">
+      <button class="tool" id="tNext" aria-label="Next Stranger"><svg class="ic"><use href="#i-next"/></svg>Next</button>
+      <button class="tool" id="tReport" aria-label="Report"><svg class="ic"><use href="#i-flag"/></svg>Report</button>
+      <button class="tool" id="tBlock" aria-label="Block"><svg class="ic"><use href="#i-ban"/></svg>Block</button>
+      <button class="tool" id="tLeave" aria-label="Disconnect"><svg class="ic"><use href="#i-exit"/></svg>Leave</button>
+    </div>
+  </div>
+  <div id="msgs" aria-live="polite" aria-label="Messages"></div>
+  <div class="ended" id="ended" hidden>
+    <button class="btn primary" id="btnFindNew">Find new Stranger</button>
+    <button class="btn ghost" id="btnHome">Back to home</button>
+  </div>
+  <div class="cnt" id="cnt" hidden></div>
+  <form id="composer" autocomplete="off">
+    <label class="sr" for="input">Message</label>
+    <textarea id="input" rows="1" maxlength="1000" placeholder="Type a message…" enterkeyhint="send"></textarea>
+    <button class="btn primary send" type="submit" aria-label="Send"><svg class="ic"><use href="#i-send"/></svg></button>
+  </form>
+</section>
+
+<footer class="wrap" id="siteFooter">
+  <div class="row">
+    <span>© IUStrangers Bondhu · Connect Anonymously. Make New Friends.</span>
+    <span><button data-go="safety">Safety &amp; Guidelines</button> · <button data-go="privacy">Privacy Policy</button></span>
+  </div>
+</footer>
+
+<dialog id="dReport">
+  <form method="dialog" id="fReport">
+    <h2>Report this Stranger</h2>
+    <p>Reports are anonymous and help keep the community safe.</p>
+    <div class="radios" id="reportCats"></div>
+    <label class="f">Optional note<textarea id="reportNote" maxlength="300" placeholder="What happened? (optional, max 300 characters)"></textarea></label>
+    <div class="actions"><button class="btn ghost" value="cancel" type="button" id="rCancel">Cancel</button><button class="btn primary" type="submit">Send report</button></div>
+  </form>
+</dialog>
+<dialog id="dBlock">
+  <h2>Block this Stranger?</h2>
+  <p>The chat will end and you will not be matched with this person again. There are no accounts, so blocking uses an anonymous token in their browser — if they clear their data, they may appear as a new Stranger.</p>
+  <div class="actions"><button class="btn ghost" id="bCancel">Cancel</button><button class="btn primary" id="bOk">Block</button></div>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const el = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; };
+const S = { cfg: null, status: 'home', prefs: null, selD: [], selH: [], connectedOnce: false, typingTimer: null, iTyping: false, pending: new Map() };
+
+/* ---------- anonymous token (random, local only) ---------- */
+function getToken() {
+  let t = null;
+  try { t = localStorage.getItem('iusb_token'); } catch (_) {}
+  if (!/^[a-f0-9]{32}$/.test(t || '')) {
+    const a = new Uint8Array(16); crypto.getRandomValues(a);
+    t = [...a].map((b) => b.toString(16).padStart(2, '0')).join('');
+    try { localStorage.setItem('iusb_token', t); } catch (_) {}
+  }
+  return t;
+}
+const socket = io({ auth: { token: getToken() }, reconnectionDelayMax: 5000 });
+
+/* ---------- views ---------- */
+const VIEWS = ['home', 'iu', 'search', 'safety', 'privacy'];
+function show(name) {
+  const isChat = name === 'chat';
+  VIEWS.forEach((v) => { $('#v-' + v).hidden = v !== name; });
+  $('#chat').hidden = !isChat;
+  $('#main').hidden = isChat;
+  $('#siteHeader').hidden = isChat;
+  $('#siteFooter').hidden = isChat;
+  document.body.classList.toggle('chatmode', isChat);
+  S.status = name;
+  if (!isChat) window.scrollTo({ top: 0 });
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-go]');
+  if (!b) return;
+  const to = b.dataset.go;
+  if (S.status === 'search') return; // use Cancel while searching
+  show(to);
+});
+
+let toastT;
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+/* ---------- config + selection UI ---------- */
+function buildChips(grid, items, sel, onChange) {
+  items.forEach((name) => {
+    const lab = el('label', 'chip');
+    const cb = el('input'); cb.type = 'checkbox'; cb.value = name;
+    const span = el('span', 'in'); span.append(el('span', null, name)); span.append(el('span', 'ord', ''));
+    lab.append(cb, span); grid.append(lab);
+    cb.addEventListener('change', () => {
+      const i = sel.indexOf(name);
+      if (cb.checked && i < 0) sel.push(name);
+      if (!cb.checked && i >= 0) sel.splice(i, 1);
+      onChange();
+    });
+  });
+}
+function refreshChips(grid, sel, countEl, sumEl, noun) {
+  $$('.chip', grid).forEach((lab) => {
+    const cb = $('input', lab); const i = sel.indexOf(cb.value);
+    cb.checked = i >= 0; $('.ord', lab).textContent = i >= 0 ? String(i + 1) : '';
+  });
+  countEl.textContent = sel.length ? `${sel.length} selected` : 'None selected';
+  sumEl.textContent = sel.length ? `${noun} priority: ${sel.map((s, i) => `${i + 1}. ${s}`).join('  ·  ')}` : '';
+}
+const refreshD = () => refreshChips($('#deptGrid'), S.selD, $('#deptCount'), $('#deptSum'), 'Department');
+const refreshH = () => refreshChips($('#hallGrid'), S.selH, $('#hallCount'), $('#hallSum'), 'Hall');
+
+async function loadConfig() {
+  const r = await fetch('/api/config'); S.cfg = await r.json();
+  buildChips($('#deptGrid'), S.cfg.departments, S.selD, refreshD);
+  buildChips($('#hallGrid'), S.cfg.halls, S.selH, refreshH);
+  S.cfg.departments.forEach((d) => { const o = el('option', null, d); o.value = d; $('#myDept').append(o); });
+  S.cfg.halls.forEach((h) => { const o = el('option', null, h); o.value = h; $('#myHall').append(o); });
+  S.cfg.reportCategories.forEach((c, i) => {
+    const lab = el('label'); const r2 = el('input'); r2.type = 'radio'; r2.name = 'cat'; r2.value = c; if (i === 0) r2.checked = true;
+    lab.append(r2, el('span', null, c)); $('#reportCats').append(lab);
+  });
+  $('#input').maxLength = S.cfg.maxMessageLength;
+  if (S.cfg.contactEmail) ['contactSafety', 'contactPrivacy'].forEach((id) => { const p = $('#' + id); p.textContent = 'Contact: ' + S.cfg.contactEmail; p.hidden = false; });
+}
+$('#deptClear').addEventListener('click', () => { S.selD.length = 0; refreshD(); });
+$('#hallClear').addEventListener('click', () => { S.selH.length = 0; refreshH(); });
+
+/* ---------- start searching ---------- */
+function startSearch(prefs) {
+  if (!socket.connected) return toast('Not connected yet — please wait a moment.');
+  S.prefs = prefs;
+  $('#searchText').textContent = prefs.mode === 'iu' && (prefs.wantDepts.length || prefs.wantHalls.length)
+    ? 'Checking your Departments, then Halls, then anyone available. We will connect you the moment a match appears.'
+    : 'Looking for anyone available. We will connect you the moment a match appears.';
+  show('search');
+  socket.emit('find', prefs);
+}
+$('#btnRandom').addEventListener('click', () => startSearch({ mode: 'random' }));
+$('#btnIU').addEventListener('click', () => show('iu'));
+$('#btnIUStart').addEventListener('click', () => startSearch({
+  mode: 'iu', wantDepts: [...S.selD], wantHalls: [...S.selH], myDept: $('#myDept').value || null, myHall: $('#myHall').value || null,
+}));
+$('#btnCancel').addEventListener('click', () => socket.emit('cancel'));
+
+/* ---------- chat UI ---------- */
+const msgs = $('#msgs');
+const fmt = (ts) => new Date(ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+const toBottom = () => { msgs.scrollTop = msgs.scrollHeight; };
+function sys(text, warn) { msgs.append(el('div', 'sys' + (warn ? ' warn' : ''), text)); toBottom(); }
+function addMsg(kind, text, ts, cid) {
+  hideTyping();
+  const w = el('div', 'msg ' + kind); w.append(el('div', 'bubble', text));
+  const m = el('div', 'meta'); m.append(el('span', null, fmt(ts)));
+  if (kind === 'me') { const st = el('span', 'st', 'Sending…'); m.append(st); S.pending.set(cid, st); }
+  w.append(m); msgs.append(w); toBottom();
+}
+let typingEl = null;
+function showTyping() {
+  if (typingEl) return;
+  typingEl = el('div', 'typing'); typingEl.setAttribute('aria-label', 'Stranger is typing');
+  typingEl.append(el('i'), el('i'), el('i')); msgs.append(typingEl); toBottom();
+  $('#status').textContent = 'typing…';
+}
+function hideTyping() { if (typingEl) { typingEl.remove(); typingEl = null; if (S.status === 'chat' && $('#ended').hidden) $('#status').textContent = 'Connected'; } }
+
+function setChatLive(live) {
+  $('#ended').hidden = live;
+  $('#composer').hidden = !live;
+  ['tNext', 'tLeave'].forEach((id) => { $('#' + id).disabled = false; });
+  $('#tNext').disabled = !live; // after the chat ended, the bottom bar offers a new search
+  $('#avatar').classList.toggle('off', !live);
+  const s = $('#status'); s.textContent = live ? 'Connected' : 'Disconnected'; s.classList.toggle('on', live);
+}
+function enterChat(tier) {
+  msgs.replaceChildren(); S.pending.clear(); typingEl = null;
+  show('chat'); setChatLive(true);
+  const how = tier === 'department' ? 'Matched by Department' : tier === 'hall' ? 'Matched by Hall' : 'Matched randomly';
+  sys(`You are now chatting with a Stranger · ${how}`);
+  sys('Be kind. Never share personal or financial details.', true);
+  $('#input').value = ''; autosize(); $('#input').focus();
+  document.title = 'New match! · IUStrangers Bondhu'; setTimeout(() => { document.title = 'IUStrangers Bondhu — Connect Anonymously. Make New Friends.'; }, 2500);
+  if (navigator.vibrate) navigator.vibrate(60);
+}
+function partnerGone(reason) {
+  if (S.status !== 'chat') return;
+  hideTyping();
+  setChatLive(false);
+  sys(reason === 'next' ? 'Stranger moved on to the next chat.' : reason === 'disconnected' ? 'Stranger lost connection.' : reason === 'connection' ? 'Your connection was interrupted, so the chat ended.' : 'Stranger left the chat.', true);
+}
+function goHome() { msgs.replaceChildren(); S.pending.clear(); show('home'); }
+
+/* composer */
+const input = $('#input');
+function autosize() { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 130) + 'px'; }
+input.addEventListener('input', () => {
+  autosize();
+  const left = (S.cfg ? S.cfg.maxMessageLength : 1000) - input.value.length;
+  const c = $('#cnt'); c.hidden = left > 150; c.textContent = left + ' characters left';
+  if (!S.iTyping) { S.iTyping = true; socket.emit('typing', true); }
+  clearTimeout(S.typingTimer);
+  S.typingTimer = setTimeout(() => { S.iTyping = false; socket.emit('typing', false); }, 1800);
+});
+input.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && !e.shiftKey && matchMedia('(pointer:fine)').matches) { e.preventDefault(); $('#composer').requestSubmit(); }
+});
+$('#composer').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const text = input.value.trim();
+  if (!text || S.status !== 'chat') return;
+  if (!socket.connected) return toast('You are offline. Reconnecting…');
+  const cid = Math.random().toString(36).slice(2, 12);
+  addMsg('me', text, Date.now(), cid);
+  socket.emit('message', { text, cid });
+  clearTimeout(S.typingTimer); if (S.iTyping) { S.iTyping = false; socket.emit('typing', false); }
+  input.value = ''; autosize(); $('#cnt').hidden = true; input.focus();
+});
+
+/* controls */
+$('#tNext').addEventListener('click', () => { show('search'); $('#searchText').textContent = 'Looking for a new Stranger with the same preferences…'; socket.emit('next'); });
+$('#btnFindNew').addEventListener('click', () => { show('search'); $('#searchText').textContent = 'Looking for a new Stranger with the same preferences…'; socket.emit('next'); });
+$('#tLeave').addEventListener('click', () => socket.emit('leave'));
+$('#btnHome').addEventListener('click', () => socket.emit('leave'));
+$('#tReport').addEventListener('click', () => $('#dReport').showModal());
+$('#rCancel').addEventListener('click', () => $('#dReport').close());
+$('#fReport').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const cat = ($('input[name=cat]:checked') || {}).value;
+  socket.emit('report', { category: cat, note: $('#reportNote').value });
+  $('#reportNote').value = ''; $('#dReport').close();
+});
+$('#tBlock').addEventListener('click', () => $('#dBlock').showModal());
+$('#bCancel').addEventListener('click', () => $('#dBlock').close());
+$('#bOk').addEventListener('click', () => { socket.emit('block'); $('#dBlock').close(); });
+
+/* ---------- stats ---------- */
+function renderStats(s) {
+  $$('[data-k]').forEach((n) => { const v = s[n.dataset.k]; if (typeof v === 'number') n.textContent = v.toLocaleString(); });
+}
+
+/* ---------- socket events ---------- */
+socket.on('connect', () => {
+  $('#net').hidden = true;
+  if (S.connectedOnce) {
+    if (S.status === 'search' && S.prefs) socket.emit('find', S.prefs);       // resume searching after a network blip
+    else if (S.status === 'chat' && !$('#composer').hidden) partnerGone('connection');
+  }
+  S.connectedOnce = true;
+});
+socket.on('disconnect', () => { $('#net').hidden = false; });
+socket.on('connect_error', () => { $('#net').hidden = false; });
+socket.on('hello', ({ token }) => { try { localStorage.setItem('iusb_token', token); } catch (_) {} });
+socket.on('stats', renderStats);
+socket.on('searching', () => { if (S.status !== 'search') show('search'); });
+socket.on('matched', ({ tier }) => enterChat(tier));
+socket.on('message', ({ text, ts }) => { addMsg('them', text, ts); if (navigator.vibrate && document.hidden) navigator.vibrate(30); });
+socket.on('delivered', ({ cid }) => { const s = S.pending.get(cid); if (s) { s.textContent = 'Delivered ✓'; s.classList.add('ok'); S.pending.delete(cid); } });
+socket.on('msg_failed', ({ cid }) => { const s = S.pending.get(cid); if (s) { s.textContent = 'Not sent'; S.pending.delete(cid); } });
+socket.on('typing', (on) => { if (S.status !== 'chat') return; if (on) showTyping(); else hideTyping(); });
+socket.on('partner_left', ({ reason }) => partnerGone(reason));
+socket.on('left', goHome);
+socket.on('cancelled', () => { if (S.status === 'search') show(S.prefs && S.prefs.mode === 'iu' ? 'iu' : 'home'); });
+socket.on('notice', ({ text }) => toast(text));
+socket.on('report_ok', () => toast('Thanks — your report was sent.'));
+socket.on('blocked', () => { toast('Stranger blocked.'); if (S.status === 'chat') { setChatLive(false); sys('You blocked this Stranger. You will not be matched again.', true); } });
+
+loadConfig().catch(() => toast('Could not load settings. Please refresh.'));
+})();
+</script>
+</body>
+</html>
