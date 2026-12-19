@@ -1,0 +1,19 @@
+{
+  "name": "iustrangers-bondhu",
+  "version": "1.0.0",
+  "description": "IUStrangers Bondhu - anonymous random text chat (Express + Socket.IO + PostgreSQL)",
+  "main": "server.js",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/matching.test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "pg": "^8.13.1",
+    "socket.io": "^4.8.1"
+  }
+}

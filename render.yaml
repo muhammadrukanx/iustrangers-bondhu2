@@ -1,0 +1,26 @@
+# Render Blueprint: creates the free web service + free PostgreSQL database together.
+databases:
+  - name: iustrangers-db
+    plan: free
+    databaseName: iustrangers
+    user: iustrangers
+
+services:
+  - type: web
+    name: iustrangers-bondhu
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: iustrangers-db
+          property: connectionString
+      - key: SESSION_SECRET
+        generateValue: true
